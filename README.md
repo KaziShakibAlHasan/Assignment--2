@@ -1,0 +1,2 @@
+EventHive Project তৈরি করছি:
+এখানে দুই ধরনের User থাকবে Attendee এবং Organizer। Attendee Event দেখতে ও Ticket বুক করতে পারবে । Attendee Event দেখতে ও Ticket বুক করতে পারবে। Organizer Event তৈরি, Update এবং Delete করতে পারবে
