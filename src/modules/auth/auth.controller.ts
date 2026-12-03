@@ -13,6 +13,7 @@ const singnUp = async (req: Request, res: Response) => {
       data: result.rows[0],
     })
   } catch (error: any) {
+    console.error("SIGNUP ERROR:", error);
      sendResponse(res,{
       statusCode: 400,
       status: false,
