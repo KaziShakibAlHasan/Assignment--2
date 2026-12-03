@@ -8,7 +8,7 @@ const singnUp = async (req: Request, res: Response) => {
     const result = await authService.userSignUpDB(req.body);
     sendResponse(res,{
       statusCode: 201,
-      status: true,
+      success: true,
       message: "User registered successfully",
       data: result.rows[0],
     })
@@ -16,7 +16,7 @@ const singnUp = async (req: Request, res: Response) => {
     console.error("SIGNUP ERROR:", error);
      sendResponse(res,{
       statusCode: 400,
-      status: false,
+      success: false,
       message: error?.message,
   
     })
@@ -27,14 +27,14 @@ const logIn = async (req: Request, res: Response) => {
     const result = await authService.userLoginDB(req.body);
     sendResponse(res,{
       statusCode: 200,
-      status: true,
+      success: true,
       message: "Login successful",
       data:result
     })
   } catch (error: any) {
     sendResponse(res,{
       statusCode: 400,
-      status: false,
+      success: false,
       message: error.message,
   
     })}

@@ -12,7 +12,7 @@ const eventCreate = async (req:Request, res:Response) => {
         const result = await eventService.eventCreateDB(id, req.body);
         sendResponse(res,{
             statusCode: 201,
-            status: true,
+            success: true,
             message: "Event created successfully",
             data: result.rows[0]
         })
@@ -20,7 +20,7 @@ const eventCreate = async (req:Request, res:Response) => {
     } catch (error:any) {
         sendResponse(res,{
             statusCode: 400,
-            status: false,
+            success: false,
             message: error.message
         })
     }
@@ -31,14 +31,14 @@ const allEventsGet = async (req:Request, res:Response) => {
         
         sendResponse(res,{
             statusCode: 200,
-            status: true,
+            success: true,
             message: "Events retrieved successfully",
             data: result.rows
         })
     } catch (error: any) {
         sendResponse(res,{
             statusCode: 400,
-            status: false,
+            success: false,
             message: error.message
         })
     }
@@ -49,7 +49,7 @@ const singelEventGet = async (req:Request, res:Response) => {
         const result = await eventService.singelEventGetDB(id as string)
         sendResponse(res,{
             statusCode: 200,
-            status: true,
+            success: true,
             message: "Event created successfully",
             data: result.rows[0]
         })
@@ -57,7 +57,7 @@ const singelEventGet = async (req:Request, res:Response) => {
     } catch (error: any) {
         sendResponse(res,{
             statusCode: 400,
-            status: false,
+            success: false,
             message: error.message
         })
     }
@@ -69,7 +69,7 @@ const eventUpdate = async (req:Request, res:Response) => {
         const result = await eventService.eventUpdateDB(id as string, req.body)
         sendResponse(res, {
             statusCode: 200,
-            status: true,
+            success: true,
             message: "Event retrieved successfully",
             data: result.rows[0]
         })
@@ -77,7 +77,7 @@ const eventUpdate = async (req:Request, res:Response) => {
     } catch (error: any) {
         sendResponse(res,{
             statusCode: 400,
-            status: false,
+            success: false,
             message: error.message
         })
     }
@@ -89,14 +89,14 @@ const eventDelete = async (req:Request, res:Response) => {
         const result = await eventService.eventDeleteDB(id as string, req.user as AUser)
         sendResponse(res, {
             statusCode: 200,
-            status: true,
+            success: true,
             message: "Event deleted successfully",
             data: result.rows[0]
         })
     } catch (error: any) {
         sendResponse(res,{
             statusCode: 400,
-            status: false,
+            success: false,
             message: error.message
         })
     }

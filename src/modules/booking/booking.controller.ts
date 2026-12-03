@@ -8,14 +8,14 @@ const bookingCreate = async (req:Request, res:Response) => {
         const result = await bookingServar.createBookingDB(req.body, req.user as AUser)
         sendResponse(res,{
             statusCode: 201,
-            status: true,
+            success: true,
             message: "Tickets booked successfully",
             data:result.rows[0]
     })
     } catch (error:any) {
         sendResponse(res,{
         statusCode: 400,
-        status: false,
+        success: false,
         message: error.message
     })
     }
@@ -26,14 +26,14 @@ const getAllBooking = async (req:Request, res:Response) => {
         const result = await bookingServar.getAllbookingDB(id as string)
         sendResponse(res,{
             statusCode: 201,
-            status: true,
+            success: true,
             message: "Bookings retrieved successfully",
             data:result.rows
         })
     } catch (error:any) {
         sendResponse(res,{
             statusCode: 400,
-            status: false,
+            success: false,
             message: error.message
         })
     }
@@ -46,14 +46,14 @@ const cancelBooking = async (req:Request, res:Response) => {
         const result = await bookingServar.cancelBookingDB(id as string, user as AUser );
         sendResponse(res,{
             statusCode: 200,
-            status: true,
+            success: true,
             message: "Booking cancelled successfully",
             data: result.rows[0]
         })
     } catch (error: any) {
         sendResponse(res,{
             statusCode: 400,
-            status: false,
+            success: false,
             message: error.message
         })
     }

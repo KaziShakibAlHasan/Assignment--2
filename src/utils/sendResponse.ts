@@ -1,7 +1,7 @@
 import type { Response } from "express";
 type TResponse<T>={
     statusCode:number,
-    status:boolean,
+    success:boolean,
     message:string,
     data?:T,
     error?:any
@@ -10,7 +10,7 @@ type TResponse<T>={
 
 const sendResponse = <T>(res: Response, data: TResponse<T>) => {
     res.status(data.statusCode).json({
-            status: data.status,
+            success: data.success,
             message: data.message,
             data: data.data,
             error:data.error

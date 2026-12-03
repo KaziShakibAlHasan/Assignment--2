@@ -21,7 +21,7 @@ const userSignUpDB = async (payload:ESignup) => {
         VALUES($1,$2,$3, COALESCE ($4, 'attendee')) RETURNING *
         `,[name,email, hashPassword,role]);
 
-    // delete result.rows[0].password;
+    delete result.rows[0].password;
     return result;
 }
 const userLoginDB = async (payload: {email: string, password: string}) => {
