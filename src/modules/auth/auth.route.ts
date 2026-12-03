@@ -3,7 +3,7 @@ import { authController } from "./auth.controller";
 
 const router = Router();
 
-router.post("/singup", authController.singnUp)
+router.post("/signup", authController.singnUp)
 router.post("/login", authController.logIn)
 
 
