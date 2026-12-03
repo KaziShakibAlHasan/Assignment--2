@@ -1,7 +1,7 @@
 EventHive Project তৈরি করছি:
 এখানে দুই ধরনের User থাকবে Attendee এবং Organizer। Attendee Event দেখতে ও Ticket বুক করতে পারবে । Attendee Event দেখতে ও Ticket বুক করতে পারবে। Organizer Event তৈরি, Update এবং Delete করতে পারবে
 
-Vercel deployment URL: 
+Vercel deployment URL: https://ass-2-pied.vercel.app/
 
 API endpoint: 
 POST - /api/v1/auth/signup
